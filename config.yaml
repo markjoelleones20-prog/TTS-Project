@@ -1,0 +1,35 @@
+# -----------------------------------------------------------------------
+# pdf2speech configuration
+# -----------------------------------------------------------------------
+# Your PDF text should already contain Fish Audio tags, e.g.:
+#
+#   <|speaker:0|>Welcome to the show. [excited] I can't wait to get started.
+#   <|speaker:1|>[laughs] Neither can I. (break) Let's dive right in.
+#
+# "speakers" maps each <|speaker:N|> index used in your text to a voice.
+# For each speaker, provide EITHER:
+#   - reference_id: an id of a voice you already cloned/saved in your
+#     Fish Audio account (Voice Library or client.voices.create(...))
+#   - reference_audio (+ optional reference_text): a local WAV/MP3 sample
+#     of that speaker's voice, cloned on-the-fly for this run
+#
+# Speaker indices MUST be contiguous starting at 0 (0, 1, 2, ...) to match
+# how Fish Audio maps the "references" list to <|speaker:i|> tags.
+# -----------------------------------------------------------------------
+
+model: "s2.1-pro"          # s2.1-pro | s2.1-pro-free | s2-pro | s1
+format: "wav"               # wav | mp3 | pcm | opus
+sample_rate: 44100
+chunk_char_limit: 1800      # split long pages into chunks under this size
+normalize: true             # set to false if you rely on (break)/(breath)/etc.
+                             # paralanguage cues -- those require normalize: false
+
+speakers:
+  0:
+    # reference_id: "802e3bc2b27e49c2995d23ef70e6ac89"
+    reference_audio: "voices/speaker0.wav"
+    reference_text: "Optional transcript of what is said in speaker0.wav"
+  1:
+    # reference_id: "933563129e564b19a115bedd57b7406a"
+    reference_audio: "voices/speaker1.wav"
+    reference_text: "Optional transcript of what is said in speaker1.wav"
